@@ -27,3 +27,7 @@ npm run dev
 ```
 
 ตรวจสอบ API ได้ที่ `http://localhost:8787/api/health` โดยค่าเริ่มต้น Backend จะใช้พอร์ต `8787` และอนุญาต CORS จาก `http://localhost:8000`
+
+### OAuth Login
+
+Backend มีโครงสร้าง Passport.js สำหรับ Google และ Facebook OAuth โดยใช้ค่าจาก `.env` เท่านั้น ดูรายละเอียดและ callback URL ได้ที่ [`backend/README.md`](backend/README.md) ห้าม commit `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_SECRET` หรือ `SESSION_SECRET`

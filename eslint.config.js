@@ -23,4 +23,10 @@ export default tseslint.config(
       globals: globals.serviceworker,
     },
   },
+  {
+    files: ['registration-validation.js'],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
 );
