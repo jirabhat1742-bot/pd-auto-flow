@@ -1,0 +1,15 @@
+# ⚡ PD Auto FLOW
+
+แดชบอร์ดสร้างคอนเทนต์ขายของ สไตล์ Sci-Fi / Cyberpunk HUD — ไฟล์เดียว ไม่ต้อง build ติดตั้งเป็นแอปบนมือถือได้ (PWA)
+
+## ออนไลน์ด้วย GitHub Pages
+1. Push โค้ดขึ้น branch `main`
+2. ไปที่ **Settings → Pages → Source: GitHub Actions**
+3. รอ workflow เสร็จ ลิงก์จะเป็น `https://<ชื่อคุณ>.github.io/<ชื่อ repo>/`
+
+ทางเลือก: ลากโฟลเดอร์นี้ไปวางที่ https://app.netlify.com/drop ได้ทันที
+
+## ใช้งาน
+- ข้อมูลเก็บใน localStorage ของเบราว์เซอร์ — สำรอง/นำเข้าได้ที่ Settings (ย้ายเครื่องได้)
+- ใส่ OpenAI / Gemini API Key ที่ Settings (เก็บในเครื่องเท่านั้น) ถ้าไม่ใส่จะใช้เทมเพลตออฟไลน์
+- ยังไม่โพสต์อัตโนมัติลง TikTok/Facebook/Instagram (ต้องมี Backend + OAuth) — ใช้ปุ่ม ↗ คัดลอกแล้วเปิดแอป
