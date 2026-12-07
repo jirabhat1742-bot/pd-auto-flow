@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "PD Auto FLOW",
+    "slug": "pd-auto-flow-mobile",
+    "version": "7.0.0",
+    "orientation": "portrait",
+    "scheme": "pdautoflow",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#03040d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pdautoflow.mobile"
+    },
+    "android": {
+      "package": "com.pdautoflow.mobile"
+    }
+  }
+}

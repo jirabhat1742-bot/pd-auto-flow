@@ -5,3 +5,7 @@ node_modules/
 .env.*
 !.env.example
 dist/
+mobile/.expo/
+mobile/.env
+mobile/android/
+mobile/ios/

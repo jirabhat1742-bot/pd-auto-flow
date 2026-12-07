@@ -31,3 +31,14 @@ npm run dev
 ### OAuth Login
 
 Backend มีโครงสร้าง Passport.js สำหรับ Google และ Facebook OAuth โดยใช้ค่าจาก `.env` เท่านั้น ดูรายละเอียดและ callback URL ได้ที่ [`backend/README.md`](backend/README.md) ห้าม commit `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_SECRET` หรือ `SESSION_SECRET`
+
+## Mobile App
+
+แอป Expo สำหรับ iOS และ Android อยู่ในโฟลเดอร์ `mobile/` โดยมีหน้าล็อกอิน Google/Facebook และ deep link scheme `pdautoflow://`
+
+```bash
+cd mobile
+npm install
+cp .env.example .env
+npm start
+```

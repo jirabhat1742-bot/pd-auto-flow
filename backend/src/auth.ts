@@ -3,6 +3,12 @@ import { Strategy as FacebookStrategy, type Profile as FacebookProfile } from 'p
 import { Strategy as GoogleStrategy, type Profile as GoogleProfile } from 'passport-google-oauth20';
 import { Router, type RequestHandler } from 'express';
 
+declare module 'express-session' {
+  interface SessionData {
+    oauthReturnTo?: string;
+  }
+}
+
 export interface OAuthUser {
   id: string;
   provider: 'google' | 'facebook';
@@ -79,6 +85,33 @@ function oauthFailure(provider: string, frontendUrl: string): string {
   return `${frontendUrl}/login?error=${encodeURIComponent(`${provider}_oauth_failed`)}`;
 }
 
+function safeReturnTo(candidate: unknown, frontendUrl: string): string {
+  if (typeof candidate !== 'string') return frontendUrl;
+  if (candidate.startsWith('pdautoflow://')) return candidate;
+
+  try {
+    const expected = new URL(frontendUrl);
+    const requested = new URL(candidate);
+    if (requested.origin === expected.origin) return candidate;
+  } catch {
+    return frontendUrl;
+  }
+
+  return frontendUrl;
+}
+
+const rememberReturnTo: RequestHandler = (req, _res, next) => {
+  req.session.oauthReturnTo = safeReturnTo(req.query.returnTo, process.env.FRONTEND_URL ?? 'http://localhost:8000');
+  next();
+};
+
+const finishOAuth: RequestHandler = (req, res) => {
+  const returnTo = req.session.oauthReturnTo ?? process.env.FRONTEND_URL ?? 'http://localhost:8000';
+  delete req.session.oauthReturnTo;
+  const separator = returnTo.includes('?') ? '&' : '?';
+  res.redirect(`${returnTo}${separator}authenticated=1`);
+};
+
 export function createAuthRouter(providers: { google: boolean; facebook: boolean }): Router {
   const router = Router();
   const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:8000';
@@ -91,24 +124,24 @@ export function createAuthRouter(providers: { google: boolean; facebook: boolean
   });
 
   if (providers.google) {
-    router.get('/google', requireGoogle);
+    router.get('/google', rememberReturnTo, requireGoogle);
     router.get(
       '/google/callback',
       passport.authenticate('google', {
         failureRedirect: oauthFailure('google', frontendUrl),
       }),
-      (_req, res) => res.redirect(frontendUrl),
+      finishOAuth,
     );
   }
 
   if (providers.facebook) {
-    router.get('/facebook', requireFacebook);
+    router.get('/facebook', rememberReturnTo, requireFacebook);
     router.get(
       '/facebook/callback',
       passport.authenticate('facebook', {
         failureRedirect: oauthFailure('facebook', frontendUrl),
       }),
-      (_req, res) => res.redirect(frontendUrl),
+      finishOAuth,
     );
   }
 
