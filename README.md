@@ -15,3 +15,15 @@
 - ยังไม่โพสต์อัตโนมัติลง TikTok/Facebook/Instagram (ต้องมี Backend + OAuth) — ใช้ปุ่ม ↗ คัดลอกแล้วเปิดแอป
 
 > ไม่ควรใส่ API Key ลงในซอร์สโค้ดหรือ commit เพราะผู้ที่เข้าถึง Repository อาจนำไปใช้จนเกิดค่าใช้จ่ายได้
+
+## Backend พื้นฐาน
+
+โปรเจกต์มีโครงสร้าง Express + TypeScript อยู่ในโฟลเดอร์ `backend/` สำหรับต่อยอด API, Cloud Storage และระบบ AI ฝั่งเซิร์ฟเวอร์ในอนาคต
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+ตรวจสอบ API ได้ที่ `http://localhost:8787/api/health` โดยค่าเริ่มต้น Backend จะใช้พอร์ต `8787` และอนุญาต CORS จาก `http://localhost:8000`
