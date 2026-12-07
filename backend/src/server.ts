@@ -5,7 +5,7 @@ import session from 'express-session';
 import passport from 'passport';
 import { configurePassport, createAuthRouter } from './auth.js';
 
-const app = express();
+export const app = express();
 const port = Number(process.env.PORT ?? 8787);
 const corsOrigin = process.env.CORS_ORIGIN ?? 'http://localhost:8000';
 const nodeEnvironment = process.env.NODE_ENV ?? 'development';
@@ -77,6 +77,8 @@ const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
 
 app.use(errorHandler);
 
-app.listen(port, () => {
-  console.log(`PD Auto FLOW API listening on http://localhost:${port}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, () => {
+    console.log(`PD Auto FLOW API listening on http://localhost:${port}`);
+  });
+}
