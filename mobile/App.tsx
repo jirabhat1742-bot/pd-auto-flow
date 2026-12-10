@@ -159,7 +159,7 @@ export default function App() {
       <View style={styles.gridOverlay} />
       <View style={styles.container}>
         <View style={styles.brandBlock}>
-          <Text style={styles.brandMark}>⚡</Text>
+          <View style={styles.brandMark}><Text style={styles.brandMarkText}>PF</Text></View>
           <Text style={styles.brand}>PD <Text style={styles.brandAccent}>FLOW</Text></Text>
           <Text style={styles.kicker}>CONTENT COMMAND CENTER</Text>
         </View>
@@ -168,9 +168,10 @@ export default function App() {
           <ProfileScreen profile={profile} onLogout={logout} />
         ) : (
           <View style={styles.card}>
+            <View style={styles.cardTopline}><View style={styles.onlineDot} /><Text style={styles.cardToplineText}>พร้อมใช้งาน</Text></View>
             <Text style={styles.eyebrow}>WELCOME BACK</Text>
             <Text style={styles.title}>เข้าสู่ระบบ</Text>
-            <Text style={styles.subtitle}>จัดการคอนเทนต์ของคุณได้จากทุกอุปกรณ์</Text>
+            <Text style={styles.subtitle}>เริ่มสร้างและจัดการคอนเทนต์ของคุณได้ในที่เดียว</Text>
             <Pressable accessibilityRole="button" accessibilityLabel="เข้าสู่ระบบด้วย Google" disabled={state === 'loading' || state === 'profile'} onPress={() => void login('google')} style={({ pressed }) => [styles.oauthButton, pressed && styles.pressed, (state === 'loading' || state === 'profile') && styles.disabled]}>
               <Text style={styles.googleIcon}>G</Text><Text style={styles.buttonText}>เข้าสู่ระบบด้วย Google</Text>
             </Pressable>
@@ -182,7 +183,7 @@ export default function App() {
             {state === 'error' && <Pressable accessibilityRole="button" accessibilityLabel="ลองเข้าสู่ระบบอีกครั้ง" onPress={() => provider && void login(provider)} style={styles.retryButton}><Text style={styles.retryText}>{errorKind === 'expired' ? 'กลับไปเข้าสู่ระบบ' : 'ลองใหม่อีกครั้ง'}</Text></Pressable>}
           </View>
         )}
-        <Text style={styles.footer}>การเข้าสู่ระบบปลอดภัยด้วย OAuth 2.0</Text>
+        <Text style={styles.footer}>เข้าสู่ระบบอย่างปลอดภัยด้วย OAuth 2.0</Text>
       </View>
     </SafeAreaView>
   );
@@ -203,5 +204,43 @@ function ProfileScreen({ profile, onLogout }: { profile: UserProfile; onLogout: 
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#03040d' }, container: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 }, gridOverlay: { ...StyleSheet.absoluteFillObject, opacity: 0.12, borderWidth: 1, borderColor: '#22d3ee' }, brandBlock: { alignItems: 'center', marginBottom: 30 }, brandMark: { color: '#22d3ee', fontSize: 32, marginBottom: 4 }, brand: { color: '#f5f7ff', fontSize: 28, fontWeight: '900', letterSpacing: 2 }, brandAccent: { color: '#22d3ee' }, kicker: { color: '#929db8', fontSize: 10, letterSpacing: 3, marginTop: 8 }, card: { backgroundColor: '#0e1329', borderColor: '#2b2f66', borderRadius: 22, borderWidth: 1, padding: 22, shadowColor: '#22d3ee', shadowOpacity: 0.18, shadowRadius: 24, elevation: 8 }, eyebrow: { color: '#22d3ee', fontSize: 11, fontWeight: '800', letterSpacing: 2 }, title: { color: '#f5f7ff', fontSize: 30, fontWeight: '800', marginTop: 8 }, subtitle: { color: '#aab4cc', fontSize: 14, lineHeight: 21, marginBottom: 24, marginTop: 8 }, oauthButton: { alignItems: 'center', backgroundColor: '#f5f7ff', borderRadius: 12, flexDirection: 'row', justifyContent: 'center', minHeight: 52, paddingHorizontal: 16, marginTop: 12 }, facebookButton: { backgroundColor: '#1877f2' }, pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] }, disabled: { opacity: 0.55 }, googleIcon: { color: '#4285f4', fontSize: 20, fontWeight: '900', marginRight: 10 }, facebookIcon: { color: '#fff', fontSize: 25, fontWeight: '900', marginRight: 10 }, buttonText: { color: '#111528', fontSize: 15, fontWeight: '800' }, facebookButtonText: { color: '#fff', fontSize: 15, fontWeight: '800' }, loader: { marginTop: 14 }, statusText: { color: '#929db8', fontSize: 12, textAlign: 'center', marginTop: 14 }, errorText: { color: '#f87171' }, successText: { color: '#34d399' }, retryButton: { alignItems: 'center', borderColor: '#22d3ee', borderRadius: 10, borderWidth: 1, marginTop: 16, padding: 12 }, retryText: { color: '#22d3ee', fontWeight: '800' }, avatar: { alignItems: 'center', alignSelf: 'center', backgroundColor: '#a855f7', borderRadius: 44, height: 88, justifyContent: 'center', marginTop: 24, width: 88 }, avatarText: { color: '#fff', fontSize: 36, fontWeight: '900' }, profileName: { color: '#f5f7ff', fontSize: 24, fontWeight: '800', marginTop: 16, textAlign: 'center' }, profileEmail: { color: '#aab4cc', fontSize: 14, marginTop: 6, textAlign: 'center' }, providerBadge: { alignSelf: 'center', backgroundColor: '#172b24', borderRadius: 99, marginTop: 16, paddingHorizontal: 12, paddingVertical: 7 }, providerText: { color: '#70dfaf', fontSize: 12, fontWeight: '700' }, logoutButton: { alignItems: 'center', borderColor: '#f87171', borderRadius: 12, borderWidth: 1, marginTop: 28, minHeight: 48, justifyContent: 'center' }, logoutText: { color: '#f87171', fontSize: 15, fontWeight: '800' }, footer: { color: '#66708c', fontSize: 11, marginTop: 22, textAlign: 'center' },
+  safeArea: { flex: 1, backgroundColor: '#070a13' },
+  container: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
+  gridOverlay: { ...StyleSheet.absoluteFillObject, opacity: 0.08, borderWidth: 1, borderColor: '#8b5cf6' },
+  brandBlock: { alignItems: 'center', marginBottom: 28 },
+  brandMark: { alignItems: 'center', backgroundColor: '#17112e', borderColor: '#8b5cf6', borderRadius: 16, borderWidth: 1, height: 54, justifyContent: 'center', marginBottom: 12, width: 54 },
+  brandMarkText: { color: '#c4b5fd', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
+  brand: { color: '#f8fafc', fontSize: 27, fontWeight: '900', letterSpacing: 2 },
+  brandAccent: { color: '#a78bfa' },
+  kicker: { color: '#8390aa', fontSize: 10, letterSpacing: 2.5, marginTop: 8 },
+  card: { backgroundColor: '#111827', borderColor: '#273449', borderRadius: 24, borderWidth: 1, padding: 22, shadowColor: '#000', shadowOpacity: 0.28, shadowRadius: 20, elevation: 7 },
+  cardTopline: { alignItems: 'center', alignSelf: 'flex-start', backgroundColor: '#10251f', borderRadius: 99, flexDirection: 'row', paddingHorizontal: 10, paddingVertical: 6, marginBottom: 22 },
+  onlineDot: { backgroundColor: '#34d399', borderRadius: 4, height: 8, marginRight: 7, width: 8 },
+  cardToplineText: { color: '#86efac', fontSize: 11, fontWeight: '700' },
+  eyebrow: { color: '#a78bfa', fontSize: 11, fontWeight: '800', letterSpacing: 2 },
+  title: { color: '#f8fafc', fontSize: 30, fontWeight: '800', marginTop: 8 },
+  subtitle: { color: '#aab4c7', fontSize: 14, lineHeight: 21, marginBottom: 22, marginTop: 8 },
+  oauthButton: { alignItems: 'center', backgroundColor: '#f8fafc', borderRadius: 12, flexDirection: 'row', justifyContent: 'center', minHeight: 52, paddingHorizontal: 16, marginTop: 12 },
+  facebookButton: { backgroundColor: '#2563eb' },
+  pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
+  disabled: { opacity: 0.55 },
+  googleIcon: { color: '#4285f4', fontSize: 20, fontWeight: '900', marginRight: 10 },
+  facebookIcon: { color: '#fff', fontSize: 25, fontWeight: '900', marginRight: 10 },
+  buttonText: { color: '#111827', fontSize: 15, fontWeight: '800' },
+  facebookButtonText: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  loader: { marginTop: 14 },
+  statusText: { color: '#8390aa', fontSize: 12, textAlign: 'center', marginTop: 14 },
+  errorText: { color: '#fca5a5' },
+  successText: { color: '#86efac' },
+  retryButton: { alignItems: 'center', borderColor: '#a78bfa', borderRadius: 10, borderWidth: 1, marginTop: 16, padding: 12 },
+  retryText: { color: '#c4b5fd', fontWeight: '800' },
+  avatar: { alignItems: 'center', alignSelf: 'center', backgroundColor: '#7c3aed', borderRadius: 44, height: 88, justifyContent: 'center', marginTop: 24, width: 88 },
+  avatarText: { color: '#fff', fontSize: 36, fontWeight: '900' },
+  profileName: { color: '#f8fafc', fontSize: 24, fontWeight: '800', marginTop: 16, textAlign: 'center' },
+  profileEmail: { color: '#aab4c7', fontSize: 14, marginTop: 6, textAlign: 'center' },
+  providerBadge: { alignSelf: 'center', backgroundColor: '#10251f', borderRadius: 99, marginTop: 16, paddingHorizontal: 12, paddingVertical: 7 },
+  providerText: { color: '#86efac', fontSize: 12, fontWeight: '700' },
+  logoutButton: { alignItems: 'center', borderColor: '#f87171', borderRadius: 12, borderWidth: 1, marginTop: 28, minHeight: 48, justifyContent: 'center' },
+  logoutText: { color: '#fca5a5', fontSize: 15, fontWeight: '800' },
+  footer: { color: '#69758d', fontSize: 11, marginTop: 22, textAlign: 'center' },
 });
