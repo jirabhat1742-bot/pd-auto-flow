@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import * as WebBrowser from 'expo-web-browser';
 import App from '../App';
 
+const mockStorage = new Map<string, string>();
+
 jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
 jest.mock('expo-linking', () => ({
   createURL: jest.fn(() => 'pdautoflow://oauth'),
@@ -13,6 +15,11 @@ jest.mock('expo-linking', () => ({
 jest.mock('expo-web-browser', () => ({
   maybeCompleteAuthSession: jest.fn(),
   openAuthSessionAsync: jest.fn(),
+}));
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  getItem: jest.fn(async (key: string) => mockStorage.get(key) ?? null),
+  setItem: jest.fn(async (key: string, value: string) => { mockStorage.set(key, value); }),
+  removeItem: jest.fn(async (key: string) => { mockStorage.delete(key); }),
 }));
 
 const profileResponse = {
@@ -36,6 +43,7 @@ function mockFetchProfile() {
 describe('Mobile OAuth login and Profile Screen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockStorage.clear();
     jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({
       type: 'success',
       url: 'pdautoflow://oauth?authenticated=1',
@@ -51,6 +59,41 @@ describe('Mobile OAuth login and Profile Screen', () => {
 
     expect(screen.getByRole('button', { name: 'เข้าสู่ระบบด้วย Google' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'เข้าสู่ระบบด้วย Facebook' })).toBeTruthy();
+    expect(screen.getByRole('checkbox', { name: 'จดจำบัญชีของฉัน' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'สลับเป็นโหมดสว่าง' })).toBeTruthy();
+  });
+
+  it('toggles Remember Me and persists the preference', async () => {
+    render(<App />);
+    const remember = screen.getByRole('checkbox', { name: 'จดจำบัญชีของฉัน' });
+    expect(remember.props.accessibilityState.checked).toBe(true);
+
+    fireEvent.press(remember);
+
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: 'จดจำบัญชีของฉัน' }).props.accessibilityState.checked).toBe(false));
+    expect(mockStorage.get('@pd-flow/remember-me')).toBe('false');
+  });
+
+  it('switches to light mode and keeps the login controls available', () => {
+    render(<App />);
+
+    fireEvent.press(screen.getByRole('button', { name: 'สลับเป็นโหมดสว่าง' }));
+
+    expect(screen.getByRole('button', { name: 'สลับเป็นโหมดมืด' })).toBeTruthy();
+    expect(mockStorage.get('@pd-flow/theme')).toBe('light');
+    expect(screen.getByRole('button', { name: 'เข้าสู่ระบบด้วย Google' })).toBeTruthy();
+  });
+
+  it('restores a remembered account after the app starts again', async () => {
+    mockStorage.set('@pd-flow/remember-me', 'true');
+    mockStorage.set('@pd-flow/remembered-profile', JSON.stringify(profileResponse.user));
+    mockFetchProfile();
+
+    render(<App />);
+
+    expect(await screen.findByText('โปรไฟล์ผู้ใช้')).toBeTruthy();
+    expect(screen.getByText('เทพอุ้ม')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'ออกจากระบบ' })).toBeTruthy();
   });
 
   it('loads and renders the user Profile Screen after OAuth succeeds', async () => {
