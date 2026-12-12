@@ -244,6 +244,7 @@ export default function App() {
             <Text style={styles.eyebrow}>WELCOME BACK</Text>
             <Text style={[styles.title, !isDark && styles.lightText]}>เข้าสู่ระบบ</Text>
             <Text style={[styles.subtitle, !isDark && styles.lightMutedText]}>เริ่มสร้างและจัดการคอนเทนต์ของคุณได้ในที่เดียว</Text>
+            <StatusPanel state={state} message={message} errorKind={errorKind} light={!isDark} onRetry={() => provider && void login(provider)} />
             <Pressable accessibilityRole="button" accessibilityLabel="เข้าสู่ระบบด้วย Google" disabled={state === 'loading' || state === 'profile'} onPress={() => void login('google')} style={({ pressed }) => [styles.oauthButton, pressed && styles.pressed, (state === 'loading' || state === 'profile') && styles.disabled]}>
               <Text style={styles.googleIcon}>G</Text><Text style={styles.buttonText}>เข้าสู่ระบบด้วย Google</Text>
             </Pressable>
@@ -254,14 +255,37 @@ export default function App() {
               <View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}><Text style={styles.checkboxMark}>{rememberMe ? '✓' : ''}</Text></View>
               <Text style={[styles.rememberText, !isDark && styles.lightMutedText]}>จดจำบัญชีของฉัน</Text>
             </Pressable>
-            {(state === 'loading' || state === 'profile') && <ActivityIndicator color="#22d3ee" size="small" style={styles.loader} />}
-            <Text style={[styles.statusText, !isDark && styles.lightMutedText, state === 'error' && styles.errorText, state === 'success' && styles.successText]} accessibilityLiveRegion="polite">{message}</Text>
-            {state === 'error' && <Pressable accessibilityRole="button" accessibilityLabel="ลองเข้าสู่ระบบอีกครั้ง" onPress={() => provider && void login(provider)} style={styles.retryButton}><Text style={styles.retryText}>{errorKind === 'expired' ? 'กลับไปเข้าสู่ระบบ' : 'ลองใหม่อีกครั้ง'}</Text></Pressable>}
           </View>
         )}
         <Text style={[styles.footer, !isDark && styles.lightMutedText]}>เข้าสู่ระบบอย่างปลอดภัยด้วย OAuth 2.0</Text>
       </View>
     </SafeAreaView>
+  );
+}
+
+function StatusPanel({ state, message, errorKind, light, onRetry }: {
+  state: AuthState;
+  message: string;
+  errorKind: ErrorKind | null;
+  light: boolean;
+  onRetry: () => void;
+}) {
+  const busy = state === 'loading' || state === 'profile';
+  const isError = state === 'error';
+  const title = state === 'loading' ? 'กำลังเชื่อมต่อ OAuth'
+    : state === 'profile' ? 'กำลังโหลดโปรไฟล์'
+      : isError ? 'ดำเนินการไม่สำเร็จ' : 'สถานะระบบ';
+
+  return (
+    <View style={[styles.statusPanel, isError && styles.statusPanelError, light && styles.lightStatusPanel]}>
+      <View style={[styles.statusIndicator, isError && styles.statusIndicatorError]} />
+      <View style={styles.statusContent}>
+        <Text style={[styles.statusHeading, light && styles.lightText]}>{title}</Text>
+        <Text accessibilityLiveRegion="polite" style={[styles.statusMessage, light && styles.lightMutedText, isError && styles.errorText]}>{message}</Text>
+        {busy && <ActivityIndicator color="#22d3ee" size="small" style={styles.panelLoader} />}
+        {isError && <Pressable accessibilityRole="button" accessibilityLabel="ลองเข้าสู่ระบบอีกครั้ง" onPress={onRetry} style={styles.retryButton}><Text style={styles.retryText}>{errorKind === 'expired' ? 'กลับไปเข้าสู่ระบบ' : 'ลองใหม่อีกครั้ง'}</Text></Pressable>}
+      </View>
+    </View>
   );
 }
 
@@ -316,6 +340,15 @@ const styles = StyleSheet.create({
   checkboxChecked: { backgroundColor: '#7c3aed', borderColor: '#7c3aed' },
   checkboxMark: { color: '#fff', fontSize: 13, fontWeight: '900' },
   rememberText: { color: '#aab4c7', fontSize: 13 },
+  statusPanel: { alignItems: 'flex-start', backgroundColor: '#0c1628', borderColor: '#24405a', borderRadius: 14, borderWidth: 1, flexDirection: 'row', marginTop: 4, minHeight: 74, padding: 12 },
+  lightStatusPanel: { backgroundColor: '#f3f6fb', borderColor: '#d7deea' },
+  statusPanelError: { backgroundColor: '#28171e', borderColor: '#713044' },
+  statusIndicator: { backgroundColor: '#22d3ee', borderRadius: 5, height: 10, marginRight: 10, marginTop: 4, width: 10 },
+  statusIndicatorError: { backgroundColor: '#f87171' },
+  statusContent: { flex: 1 },
+  statusHeading: { color: '#f8fafc', fontSize: 12, fontWeight: '800' },
+  statusMessage: { color: '#9fb0c8', fontSize: 12, lineHeight: 18, marginTop: 2 },
+  panelLoader: { alignSelf: 'flex-start', marginTop: 7 },
   loader: { marginTop: 14 },
   statusText: { color: '#8390aa', fontSize: 12, textAlign: 'center', marginTop: 14 },
   errorText: { color: '#fca5a5' },
